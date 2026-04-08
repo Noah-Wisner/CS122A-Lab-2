@@ -1,41 +1,42 @@
 `include "src/top.sv"
-`timescale 1ns/1ps         // Set tick to 1ns. Set sim resolution to 1ps.
-
-/**
- * Note:
- *  The TB below is only an example of a testbench written in SV.
- *  Adapt this for your lab assignments as you see fit.
- *  An example clk signal has been added to show what a signal decl and usage looks like.
- *     You are welcome to delete the clk signal if it's not needed.
- *     For instance, purely combinational circuits do not need clks.
- *     So for labs without sequential elements, you can remove them.
- */
 
 module top_tb;
 
-/** declare tb signals below */
-logic clk_tb;
+logic [3:0] bcdin;
+logic [6:0] seg7in;
 
-/** declare module(s) below */
-top dut                    // declare an inst of top called "dut" (device under test)
+top seg7_int
 (
-    /** hook up tb signals to dut signals */
-    .clk(clk_tb)           // connect dut's clk wire to clk_tb
+    .bcd(bcdin),
+    .seg7(seg7in)
 );
 
-localparam CLK_PERIOD = /** clk period */;
-always #(CLK_PERIOD/2) clk_tb=~clk_tb;          // toggle clk_tb every #(CLK_PERIOD/2) ticks
+localparam CLK_PERIOD = 5;
 
 initial begin
-    $dumpfile("build/top.vcd"); // intermediate file for waveform generation
-    $dumpvars(0, top_tb);       // capture all signals under top_tb
+    $dumpfile("build/top.vcd");
+    $dumpvars(0, top_tb);
 end
 
 initial begin
-    /** testbench logic goes below */
-    clk_tb<=1'b1;       // sets clk_tb to 1
-    #(CLK_PERIOD*3);    // waits for CLK_PERIOD * 3 ticks
-    $finish;            // end simulation, otherwise it runs indefinitely
+    // testbench logic goes below
+    bcdin = 4'd0;   #(CLK_PERIOD);
+    bcdin = 4'd1;   #(CLK_PERIOD);
+    bcdin = 4'd2;   #(CLK_PERIOD);
+    bcdin = 4'd3;   #(CLK_PERIOD);
+    bcdin = 4'd4;   #(CLK_PERIOD);
+    bcdin = 4'd5;   #(CLK_PERIOD);
+    bcdin = 4'd6;   #(CLK_PERIOD);
+    bcdin = 4'd7;   #(CLK_PERIOD);
+    bcdin = 4'd8;   #(CLK_PERIOD);
+    bcdin = 4'd9;   #(CLK_PERIOD);
+    bcdin = 4'd10;  #(CLK_PERIOD);
+    bcdin = 4'd11;  #(CLK_PERIOD);
+    bcdin = 4'd12;  #(CLK_PERIOD);
+    bcdin = 4'd13;  #(CLK_PERIOD);
+    bcdin = 4'd14;  #(CLK_PERIOD);
+    bcdin = 4'd15;  #(CLK_PERIOD);
+    $finish;
 end
 
-endmodule
+endmodule	
