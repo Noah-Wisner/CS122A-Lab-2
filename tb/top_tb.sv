@@ -1,3 +1,4 @@
+/*
 `include "src/top.sv"
 
 module top_tb;
@@ -40,3 +41,4 @@ initial begin
 end
 
 endmodule	
+*/

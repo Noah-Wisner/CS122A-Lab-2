@@ -1,6 +1,6 @@
 module decoder (
     input wire [3:0] bcd,
-    output logic [7:0] seg7
+    output logic [6:0] seg7
 );
 
 //Logic

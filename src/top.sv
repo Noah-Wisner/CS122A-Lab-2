@@ -17,7 +17,7 @@ adder add_module (
 
 decoder decode_module (
     .bcd(res[3:0]),
-    .seg7(seg7)
+    .seg7(seg7[6:0])
 );
 
 assign seg7[7] = res[4];
